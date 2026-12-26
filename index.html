@@ -2,190 +2,208 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#4fb3e8">
-<title>仙台・宮城 災害情報</title>
-<meta name="description" content="仙台・宮城向けに、地震・津波・緊急地震速報・気象警報を公開データから自動で表示し、停電・交通・避難情報・国民保護・感染症の公式サイトへのリンクをまとめた災害情報ダッシュボード。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="仙台 防災">
+<title>仙台 防災</title>
+<meta name="description" content="仙台・宮城の地震、津波、緊急地震速報、気象警報・注意報を公開データから自動で表示し、停電・交通・避難情報・国民保護・感染症の公式サイトへのリンクをまとめた災害情報ダッシュボード。">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--sub:light-dark(#4a5a70,#9fb3c8);--sky:#4fb3e8;--card:light-dark(#f2f7fb,#13233a);--line:light-dark(#d6e2ec,#24384f);--or:#ff7a1a;--red:#d93025;--yel:#e0a100;--grn:#2e9e5b}
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--sub:light-dark(#6e6e73,#98989d);--sep:light-dark(#d2d2d7,#38383a);--blue:light-dark(#0071e3,#2997ff);--red:#ff3b30;--orange:#ff9500;--yellow:#ffcc00;--green:#34c759;--sh:light-dark(0 2px 12px rgba(0,0,0,.06),none)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.15;margin:0}
-a{color:inherit}
-.w{max-width:1240px;margin:0 auto;padding:0 16px}
-header{background:var(--sky);color:#10223a;padding:16px 0}
-header h1{font-size:clamp(26px,6vw,40px)}
-.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
-#st{font-size:14px}
-button{font:600 15px inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#10223a;color:#fff;cursor:pointer;margin-top:10px}
-button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-#banner{display:none;background:var(--red);color:#fff;font-weight:700;font-size:20px;padding:14px 0}
-#banner.on{display:block}
-section{padding:18px 0}
-h2{font-size:22px;margin-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
-.t{background:var(--card);border-radius:12px;padding:14px;border-left:8px solid var(--line)}
-.t h3{font-size:15px;color:var(--sub);font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
-.t .hd{font-weight:700;font-size:19px;line-height:1.35}
-.t p{margin:6px 0 0;font-size:14px;color:var(--sub)}
-.alert{border-left-color:var(--red)}.watch{border-left-color:var(--yel)}.normal{border-left-color:var(--grn)}
-ul.q{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
-ul.q li{display:grid;grid-template-columns:3.2em 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
-.sc{font-weight:700;text-align:center;border-radius:6px;padding:2px 0;align-self:start}
-.s5{background:var(--red);color:#fff}.s4{background:var(--or);color:#fff}.s3{background:var(--yel);color:#10223a}.s1{background:var(--line)}
-.mi{color:var(--red);font-weight:700}
-.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
-.links a{display:block;min-height:44px;padding:10px 14px;border-radius:10px;background:var(--card);text-decoration:none;font-weight:600}
-.links a span{display:block;font-weight:400;font-size:13px;color:var(--sub)}
-.g{font-size:14px;color:var(--sub);margin:14px 0 6px;font-weight:700}
-.big{background:var(--or);color:#fff;border-radius:12px;padding:14px 16px;font-weight:700;font-size:18px}
-.big small{display:block;font-weight:400;font-size:14px}
-footer{font-size:13px;color:var(--sub);padding:16px 0 40px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Helvetica Neue","Noto Sans JP",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--blue);text-decoration:none}
+.w{max-width:980px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left)) 0 max(20px,env(safe-area-inset-right))}
+nav{position:sticky;top:0;z-index:9;background:light-dark(rgba(245,245,247,.8),rgba(0,0,0,.72));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--sep);padding-top:env(safe-area-inset-top)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:48px}
+nav b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+nav span{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:10px}
+#go{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--blue);cursor:pointer;display:grid;place-items:center}
+#go svg{width:20px;height:20px}
+#go.spin svg{animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#go.spin svg{animation:none}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+.hero{padding:56px 0 36px;text-align:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:2px}
+.eyebrow{font-size:17px;font-weight:600;color:var(--sub)}
+.hero h1{font-size:clamp(34px,7vw,56px);line-height:1.07;font-weight:700;letter-spacing:-.03em;margin:10px auto 12px;max-width:16em}
+.hero p{font-size:clamp(17px,2.4vw,21px);color:var(--sub);margin:0}
+.hero.alert h1{color:var(--red)}.hero.alert .dot{background:var(--red)}
+.hero.watch .dot{background:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--card);border-radius:22px;padding:24px;box-shadow:var(--sh);position:relative}
+.card h2{font-size:14px;font-weight:600;color:var(--sub);margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.card h2 i{width:8px;height:8px;border-radius:50%;background:var(--sep);flex:none}
+.card.normal h2 i{background:var(--green)}.card.watch h2 i{background:var(--orange)}.card.alert h2 i{background:var(--red)}
+.card.alert{box-shadow:inset 0 0 0 2px var(--red)}
+.v{font-size:clamp(24px,3.6vw,30px);line-height:1.15;font-weight:700;letter-spacing:-.025em}
+.card.alert .v{color:var(--red)}
+.m{font-size:14px;color:var(--sub);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:light-dark(#f5f5f7,#2c2c2e)}
+.chip.w{background:var(--red);color:#fff}.chip.a{background:var(--yellow);color:#1d1d1f}
+.wide{grid-column:1/-1}
+ol.q{list-style:none;margin:4px 0 0;padding:0}
+ol.q li{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:.5px solid var(--sep)}
+ol.q li:first-child{border-top:0}
+.sc{height:44px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:17px;background:light-dark(#f5f5f7,#2c2c2e)}
+.s3{background:var(--yellow);color:#1d1d1f}.s4{background:var(--orange);color:#fff}.s5{background:var(--red);color:#fff}
+.qn{font-weight:600;font-size:16px}.qm{font-size:13px;color:var(--sub)}
+.qt{font-size:13px;color:var(--sub);text-align:right;white-space:nowrap}
+.mi{color:var(--red);font-weight:600}
+section{padding:20px 0}
+.sh{font-size:clamp(28px,4.5vw,40px);font-weight:700;letter-spacing:-.03em;margin:28px 0 18px}
+.promo{background:#1d1d1f;color:#f5f5f7;border-radius:22px;padding:32px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;align-items:center}
+.promo .n{font-size:clamp(64px,12vw,96px);font-weight:700;letter-spacing:-.04em;line-height:1;background:linear-gradient(90deg,#ff9500,#ff3b30);-webkit-background-clip:text;background-clip:text;color:transparent}
+.promo h3{font-size:24px;margin:0 0 8px;letter-spacing:-.02em}
+.promo p{margin:4px 0;color:#a1a1a6;font-size:15px}
+.promo p b{color:#f5f5f7;font-weight:600}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.gl h4{font-size:13px;font-weight:400;color:var(--sub);text-transform:none;margin:0 0 8px 16px}
+.gl ul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+.gl li+li a{border-top:.5px solid var(--sep)}
+.gl a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 16px;color:var(--ink)}
+.gl a span{display:block;font-size:13px;color:var(--sub)}
+.gl a::after{content:"";width:8px;height:8px;border-top:2px solid var(--sub);border-right:2px solid var(--sub);transform:rotate(45deg);opacity:.5;flex:none}
+footer{font-size:12px;color:var(--sub);padding:40px 0 calc(40px + env(safe-area-inset-bottom));line-height:1.6}
 </style>
 </head>
 <body>
-<header><div class="w">
- <div class="top"><h1>仙台・宮城 災害情報</h1><span id="st">読み込み中…</span></div>
- <button id="go" type="button">今すぐ更新</button>
+<nav><div class="w"><b>仙台 防災</b><span><span id="st">更新中</span><button id="go" type="button" aria-label="今すぐ更新"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button></span></div></nav>
+
+<header class="hero" id="hero"><div class="w">
+ <div class="eyebrow"><span class="dot"></span><span id="eyebrow">仙台・宮城</span></div>
+ <h1 id="headline">最新の情報を確かめています</h1>
+ <p id="sub">地震・津波・気象警報を60秒ごとに自動で更新します</p>
 </div></header>
-<div id="banner"><div class="w" id="bannerText"></div></div>
 
-<section><div class="w">
- <h2>自動で表示（60秒ごとに更新）</h2>
+<main class="w">
  <div class="grid">
-  <div class="t" id="t-eew"><h3>緊急地震速報（警報）</h3><div class="hd">読み込み中</div></div>
-  <div class="t" id="t-tsu"><h3>津波警報・注意報</h3><div class="hd">読み込み中</div></div>
-  <div class="t" id="t-warn"><h3>仙台市の気象警報・注意報</h3><div class="hd">読み込み中</div></div>
-  <div class="t" id="t-eq"><h3>最近の地震</h3><div class="hd">読み込み中</div></div>
+  <div class="card" id="c-warn"><h2><i></i>仙台市の警報・注意報</h2><div class="v">確認中</div></div>
+  <div class="card" id="c-tsu"><h2><i></i>津波</h2><div class="v">確認中</div></div>
+  <div class="card" id="c-eew"><h2><i></i>緊急地震速報</h2><div class="v">確認中</div></div>
+  <div class="card wide" id="c-eq"><h2><i></i>最近の地震</h2><div class="v">確認中</div></div>
  </div>
-</div></section>
 
-<section><div class="w">
- <div class="big">家族の安否は 171（災害用伝言ダイヤル）
-  <small>録音 171→1→自宅の電話番号 ／ 再生 171→2→自宅の電話番号 ／ 消防・救急 119 ／ 警察 110</small></div>
-</div></section>
+ <section>
+  <div class="promo">
+   <div class="n">171</div>
+   <div><h3>家族の安否は、伝言ダイヤルで。</h3>
+    <p>録音 <b>171 → 1 → 自宅の電話番号</b></p>
+    <p>再生 <b>171 → 2 → 自宅の電話番号</b></p>
+    <p>消防・救急 <b>119</b>　警察 <b>110</b></p></div>
+  </div>
+ </section>
 
-<section><div class="w">
- <h2>公式情報</h2>
- <div id="links"></div>
-</div></section>
+ <h2 class="sh">公式情報</h2>
+ <div class="groups" id="links"></div>
+</main>
 
-<footer><div class="w">地震・津波・緊急地震速報：P2P地震情報（気象庁の発表を中継）。警報：気象庁。表示は参考です。避難の判断は必ず市や気象庁の発表で確かめてください。</div></footer>
+<footer><div class="w">地震・津波・緊急地震速報はP2P地震情報（気象庁の発表を中継）、警報・注意報は気象庁のデータを表示しています。表示は参考です。避難の判断は必ず仙台市や気象庁の発表で確かめてください。</div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P2P='https://api.p2pquake.net/v2/history';
-const JMA_WARN='https://www.jma.go.jp/bosai/warning/data/warning/040000.json';
-const LINK_EQ='https://www.jma.go.jp/bosai/map.html#contents=earthquake_map';
-const LINK_TSU='https://www.jma.go.jp/bosai/map.html#contents=tsunami';
-const LINK_WARN='https://www.jma.go.jp/bosai/warning/#area_type=offices&area_code=040000';
+const JMA_WARN='https://www.jma.go.jp/bosai/warning/data/r8/040000.json';
+const L={eq:'https://www.jma.go.jp/bosai/map.html#contents=earthquake_map',tsu:'https://www.jma.go.jp/bosai/map.html#contents=tsunami',warn:'https://www.jma.go.jp/bosai/warning/#area_type=offices&area_code=040000'};
 
 const LINKS=[
- ['気象・地震',[
-  ['気象庁 防災情報','地震・津波・警報の全体','https://www.jma.go.jp/bosai/'],
-  ['気象庁 宮城県の警報・注意報','仙台市東部・西部',LINK_WARN],
-  ['気象庁 地震情報','震源・震度の地図',LINK_EQ],
-  ['気象庁 津波警報・注意報','いま出ている津波',LINK_TSU]]],
- ['避難',[
-  ['仙台市 避難情報ウェブサイト','避難指示・開設避難所','http://hinan.city.sendai.jp/'],
-  ['仙台市 防災・緊急情報','市の発表まとめ','https://www.city.sendai.jp/kikikanri/kurashi/anzen/saigaitaisaku/sonaete/joho/index.html'],
-  ['仙台市危機管理局（X）','速報','https://x.com/sendai_kiki']]],
- ['国民保護',[
-  ['国民保護ポータルサイト（内閣官房）','Jアラート時の行動','https://www.kokuminhogo.go.jp/'],
-  ['首相官邸','政府の発表','https://www.kantei.go.jp/']]],
- ['ライフライン・交通',[
-  ['東北電力ネットワーク 停電情報','宮城県の停電','https://nw.tohoku-epco.co.jp/teideninfo/'],
-  ['JR東日本 東北エリア運行情報','新幹線・在来線','https://traininfo.jreast.co.jp/train_info/tohoku.aspx'],
-  ['仙台市地下鉄 運行情報','南北線・東西線','https://www.kotsu.city.sendai.jp/unkou/chien/index.html'],
-  ['NEXCO東日本 道路交通情報','高速道路の通行止め','https://www.driveplaza.com/traffic/']]],
- ['感染症',[
-  ['仙台市 感染症発生動向調査','週報','https://www.city.sendai.jp/bisebutsu/kurashi/kenkotofukushi/kenkoiryo/ese/kansen/index.html'],
-  ['宮城県感染症情報センター','県全体の発生動向','https://www.pref.miyagi.jp/site/hokans/kansen-center-gaiyo.html']]],
- ['安否確認・ニュース',[
-  ['災害用伝言板 web171','ネットで安否登録・確認','https://www.web171.jp/'],
-  ['NHKニュース','速報・ライブ','https://www3.nhk.or.jp/news/']]]
+ ['気象・地震',[['気象庁 防災情報','地震・津波・警報の全体','https://www.jma.go.jp/bosai/'],['宮城県の警報・注意報','気象庁',L.warn],['地震情報','気象庁',L.eq],['津波警報・注意報','気象庁',L.tsu]]],
+ ['避難',[['仙台市 避難情報','避難指示・開設避難所','http://hinan.city.sendai.jp/'],['仙台市 防災・緊急情報','市の発表','https://www.city.sendai.jp/kikikanri/kurashi/anzen/saigaitaisaku/sonaete/joho/index.html'],['仙台市危機管理局','X','https://x.com/sendai_kiki']]],
+ ['ライフライン・交通',[['停電情報','東北電力ネットワーク','https://nw.tohoku-epco.co.jp/teideninfo/'],['JR東日本 運行情報','東北エリア','https://traininfo.jreast.co.jp/train_info/tohoku.aspx'],['仙台市地下鉄 運行情報','南北線・東西線','https://www.kotsu.city.sendai.jp/unkou/chien/index.html'],['高速道路の交通情報','NEXCO東日本','https://www.driveplaza.com/traffic/']]],
+ ['国民保護',[['国民保護ポータルサイト','内閣官房','https://www.kokuminhogo.go.jp/'],['首相官邸','政府の発表','https://www.kantei.go.jp/']]],
+ ['感染症',[['感染症発生動向調査','仙台市','https://www.city.sendai.jp/bisebutsu/kurashi/kenkotofukushi/kenkoiryo/ese/kansen/index.html'],['感染症情報センター','宮城県','https://www.pref.miyagi.jp/site/hokans/kansen-center-gaiyo.html']]],
+ ['安否確認・ニュース',[['災害用伝言板 web171','ネットで安否確認','https://www.web171.jp/'],['NHKニュース','速報','https://www3.nhk.or.jp/news/']]]
 ];
-$('links').innerHTML=LINKS.map(([g,a])=>`<div class="g">${g}</div><div class="links">${a.map(([t,s,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}<span>${s}</span></a>`).join('')}</div>`).join('');
+$('links').innerHTML=LINKS.map(([g,a])=>`<div class="gl"><h4>${g}</h4><ul>${a.map(([t,s,u])=>`<li><a href="${u}" target="_blank" rel="noopener"><div>${t}<span>${s}</span></div></a></li>`).join('')}</ul></div>`).join('');
 
-const SCALE={10:'1',20:'2',30:'3',40:'4',45:'5弱',46:'5弱+',50:'5強',55:'6弱',60:'6強',70:'7'};
-const sc=v=>SCALE[v]||'—';
-const scCls=v=>v>=45?'s5':v>=40?'s4':v>=30?'s3':'s1';
+const SC={10:'1',20:'2',30:'3',40:'4',45:'5弱',46:'5弱',50:'5強',55:'6弱',60:'6強',70:'7'};
+const sc=v=>SC[v]||'—';
+const cls=v=>v>=45?'s5':v>=40?'s4':v>=30?'s3':'';
 const jst=s=>new Date(String(s).replace(/\//g,'-').replace(' ','T').slice(0,19)+'+09:00');
 const hm=d=>d.toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
-const ago=d=>{const m=Math.round((Date.now()-d)/60000);return m<60?`${m}分前`:m<1440?`${Math.round(m/60)}時間前`:`${Math.round(m/1440)}日前`};
-const fail=(id,u)=>{const t=$(id);t.className='t';t.querySelector('.hd').innerHTML=`自動取得できません。<a href="${u}" target="_blank" rel="noopener">公式で確認</a>`;t.querySelectorAll('p,ul').forEach(e=>e.remove())};
-const set=(id,lv,hd,extra='')=>{const t=$(id);t.className='t '+lv;t.querySelectorAll('p,ul').forEach(e=>e.remove());t.querySelector('.hd').textContent=hd;if(extra)t.insertAdjacentHTML('beforeend',extra)};
+const tm=d=>d.toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'});
+const ago=d=>{const m=Math.max(0,Math.round((Date.now()-d)/60000));return m<60?`${m}分前`:m<1440?`${Math.round(m/60)}時間前`:`${Math.round(m/1440)}日前`};
 const get=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()};
-const alerts=[];
+const card=(id,lv,v,extra='')=>{const c=$(id);c.className='card '+lv+(c.classList.contains('wide')?' wide':'');c.querySelectorAll(':scope>:not(h2)').forEach(e=>e.remove());c.insertAdjacentHTML('beforeend',`<div class="v">${esc(v)}</div>${extra}`)};
+const fail=(id,u)=>card(id,'','自動で取得できません',`<div class="m"><a href="${u}" target="_blank" rel="noopener">公式サイトで確認する</a></div>`);
+let alerts=[],watches=[];
 
-async function eq(){
+const WN={'10':'大雨注意報','29':'土砂災害注意報','19':'高潮注意報','15':'強風注意報','13':'風雪注意報','12':'大雪注意報','16':'波浪注意報','14':'雷注意報','17':'融雪注意報','20':'濃霧注意報','21':'乾燥注意報','22':'なだれ注意報','23':'低温注意報','24':'霜注意報','25':'着氷注意報','26':'着雪注意報','03':'大雨警報','09':'土砂災害警報','08':'高潮警報','05':'暴風警報','02':'暴風雪警報','06':'大雪警報','07':'波浪警報','43':'大雨危険警報','49':'土砂災害危険警報','48':'高潮危険警報','33':'大雨特別警報','39':'土砂災害特別警報','38':'高潮特別警報','35':'暴風特別警報','32':'暴風雪特別警報','36':'大雪特別警報','37':'波浪特別警報'};
+const AREA={'0410001':'東部','0410002':'西部'};
+async function warn(){
  try{
-  const d=await get(P2P+'?codes=551&limit=40');
-  const list=d.filter(x=>x.issue?.type!=='Foreign'&&x.earthquake?.hypocenter?.name).map(x=>{
-   const mi=Math.max(-1,...(x.points||[]).filter(p=>p.pref==='宮城県').map(p=>p.scale));
-   return{t:jst(x.earthquake.time),n:x.earthquake.hypocenter.name,m:x.earthquake.hypocenter.magnitude,mx:x.earthquake.maxScale,mi}});
-  const seen=new Set(),u=list.filter(x=>{const k=x.t.getTime()+x.n;if(seen.has(k))return false;seen.add(k);return true}).slice(0,8);
-  if(!u.length)throw 0;
-  const top=u.find(x=>x.mi>=10)||u[0];
-  const recentBig=u.find(x=>Date.now()-x.t<3*3600e3&&(x.mi>=40||x.mx>=50));
-  if(recentBig)alerts.push(`${hm(recentBig.t)} ${recentBig.n}の地震（宮城県 最大震度${sc(recentBig.mi)}）`);
-  const lv=recentBig?'alert':u.some(x=>Date.now()-x.t<6*3600e3&&x.mi>=30)?'watch':'normal';
-  set('t-eq',lv,`最新：${hm(u[0].t)} ${u[0].n} 最大震度${sc(u[0].mx)}`,
-   `<ul class="q">${u.map(x=>`<li><span class="sc ${scCls(x.mx)}">${sc(x.mx)}</span><span>${esc(hm(x.t))}（${ago(x.t)}） ${esc(x.n)} M${esc(x.m>0?x.m:'—')}${x.mi>=10?` <span class="mi">宮城県 震度${sc(x.mi)}</span>`:''}</span></li>`).join('')}</ul><p><a href="${LINK_EQ}" target="_blank" rel="noopener">気象庁の地震情報</a></p>`);
- }catch(e){fail('t-eq',LINK_EQ)}
+  const d=await get(JMA_WARN);if(!Array.isArray(d))throw 0;
+  const on={東部:new Set(),西部:new Set()};let latest=0;
+  for(const r of d){const t=new Date(r.reportDatetime);if(t>latest)latest=t;
+   for(const it of r.warning?.class20Items||[]){const a=AREA[it.areaCode];if(!a)continue;
+    for(const k of it.kinds||[])if(/発表|継続/.test(k.status)&&k.code)on[a].add(WN[k.code]||`不明な情報（${k.code}）`)}}
+  if(!(latest>0))throw 0;
+  const all=[...new Set([...on.東部,...on.西部])];
+  const isW=n=>/警報/.test(n)&&!/注意報/.test(n);
+  const lv=all.some(isW)?'alert':all.length?'watch':'normal';
+  if(all.some(n=>/特別警報|危険警報/.test(n)))alerts.push('仙台市に'+all.filter(n=>/特別警報|危険警報/.test(n)).join('・'));
+  else if(all.some(isW))alerts.push('仙台市に'+all.filter(isW).join('・'));
+  else if(all.length)watches.push('仙台市に'+all.join('・'));
+  const chips=a=>[...on[a]].map(n=>`<span class="chip ${isW(n)?'w':'a'}">${esc(n)}</span>`).join('')||'<span class="chip">なし</span>';
+  card('c-warn',lv,all.length?(all.some(isW)?'警報が出ています':'注意報が出ています'):'発表なし',
+   `<div class="chips"><b style="font-size:14px;align-self:center">東部（市中心部）</b>${chips('東部')}</div><div class="chips"><b style="font-size:14px;align-self:center">西部</b>${chips('西部')}</div><div class="m">${esc(hm(latest))} 仙台管区気象台</div>`);
+ }catch(e){fail('c-warn',L.warn)}
 }
 
 async function tsu(){
  try{
   const d=await get(P2P+'?codes=552&limit=1');const x=d[0];
-  if(!x){set('t-tsu','normal','津波の情報はありません');return}
+  if(!x){card('c-tsu','normal','発表なし');return}
   const t=jst(x.issue?.time||x.time);
-  if(x.cancelled||!(x.areas||[]).length){set('t-tsu','normal','津波警報・注意報は出ていません',`<p>最後の発表 ${esc(hm(t))}（解除・予報なし）</p>`);return}
-  const G={MajorWarning:'大津波警報',Warning:'津波警報',Watch:'津波注意報',Unknown:'不明'};
-  const rank={MajorWarning:3,Warning:2,Watch:1};
-  const areas=[...x.areas].sort((a,b)=>(rank[b.grade]||0)-(rank[a.grade]||0));
-  const mg=areas.find(a=>/宮城/.test(a.name));
-  const worst=G[areas[0].grade]||'津波情報';
-  alerts.push(mg?`宮城県に${G[mg.grade]}`:`${worst}が出ています`);
-  set('t-tsu',(rank[areas[0].grade]||0)>=2||mg?'alert':'watch',mg?`宮城県：${G[mg.grade]}`:`${worst}（宮城県は対象外）`,
-   `<ul class="q">${areas.slice(0,12).map(a=>`<li><span class="sc ${rank[a.grade]>=2?'s5':'s3'}">${esc((G[a.grade]||'').replace('津波',''))}</span><span>${esc(a.name)}${a.firstHeight?.arrivalTime?` 到達予想 ${esc(a.firstHeight.arrivalTime.slice(11,16))}`:''}${a.maxHeight?.description?` ${esc(a.maxHeight.description)}`:''}</span></li>`).join('')}</ul><p>${esc(hm(t))} 発表 <a href="${LINK_TSU}" target="_blank" rel="noopener">気象庁</a></p>`);
- }catch(e){fail('t-tsu',LINK_TSU)}
+  if(x.cancelled||!(x.areas||[]).length){card('c-tsu','normal','発表なし',`<div class="m">最後の発表 ${esc(hm(t))}</div>`);return}
+  const G={MajorWarning:'大津波警報',Warning:'津波警報',Watch:'津波注意報'},R={MajorWarning:3,Warning:2,Watch:1};
+  const ar=[...x.areas].sort((a,b)=>(R[b.grade]||0)-(R[a.grade]||0));
+  const mg=ar.find(a=>/宮城/.test(a.name));const top=G[ar[0].grade]||'津波情報';
+  (mg||R[ar[0].grade]>=2?alerts:watches).push(mg?`宮城県に${G[mg.grade]}`:`${top}（宮城県は対象外）`);
+  card('c-tsu',mg||R[ar[0].grade]>=2?'alert':'watch',mg?`宮城県に${G[mg.grade]}`:`${top}（宮城県は対象外）`,
+   `<div class="chips">${ar.slice(0,10).map(a=>`<span class="chip ${R[a.grade]>=2?'w':'a'}">${esc(a.name)}</span>`).join('')}</div><div class="m">${esc(hm(t))} 発表</div>`);
+ }catch(e){fail('c-tsu',L.tsu)}
 }
 
 async function eew(){
  try{
-  const d=await get(P2P+'?codes=556&limit=1');const x=d[0];
-  const t=x?jst(x.issue?.time||x.time):null;
-  if(!x||Date.now()-t>3600e3){set('t-eew','normal','この1時間は出ていません',t?`<p>最後の発表 ${esc(hm(t))}</p>`:'');return}
-  const m=(x.areas||[]).some(a=>a.pref==='宮城県');
-  if(m)alerts.push('宮城県に緊急地震速報');
-  set('t-eew',m?'alert':'watch',`${esc(hm(t))} ${x.earthquake?.hypocenter?.name||''}`,`<p>対象地域：${esc([...new Set((x.areas||[]).map(a=>a.pref))].join('、'))}</p>`);
- }catch(e){fail('t-eew',LINK_EQ)}
+  const d=await get(P2P+'?codes=556&limit=1');const x=d[0];const t=x?jst(x.issue?.time||x.time):null;
+  if(!x||Date.now()-t>3600e3){card('c-eew','normal','この1時間は発表なし',t?`<div class="m">最後の発表 ${esc(hm(t))}</div>`:'');return}
+  const prefs=[...new Set((x.areas||[]).map(a=>a.pref))];const m=prefs.includes('宮城県');
+  (m?alerts:watches).push(m?'宮城県に緊急地震速報':'緊急地震速報（宮城県は対象外）');
+  card('c-eew',m?'alert':'watch',m?'宮城県が対象です':'発表あり',`<div class="m">${esc(hm(t))} ${esc(x.earthquake?.hypocenter?.name||'')}<br>対象：${esc(prefs.join('、'))}</div>`);
+ }catch(e){fail('c-eew',L.eq)}
 }
 
-const WN={'02':'暴風雪警報','03':'大雨警報','04':'洪水警報','05':'暴風警報','06':'大雪警報','07':'波浪警報','08':'高潮警報','10':'大雨注意報','12':'大雪注意報','13':'風雪注意報','14':'雷注意報','15':'強風注意報','16':'波浪注意報','17':'融雪注意報','18':'洪水注意報','19':'高潮注意報','20':'濃霧注意報','21':'乾燥注意報','22':'なだれ注意報','23':'低温注意報','24':'霜注意報','25':'着氷注意報','26':'着雪注意報','32':'暴風雪特別警報','33':'大雨特別警報','35':'暴風特別警報','36':'大雪特別警報','37':'波浪特別警報','38':'高潮特別警報'};
-async function warn(){
+async function eq(){
  try{
-  const d=await get(JMA_WARN);const t=new Date(d.reportDatetime);
-  if(!(t>0)||Date.now()-t>3*86400e3)throw 0;
-  const out=[];
-  for(const at of d.areaTypes||[])for(const a of at.areas||[])if(a.code==='0410001'||a.code==='0410002')
-   for(const w of a.warnings||[])if(/発表|継続/.test(w.status)&&WN[w.code])out.push((a.code==='0410001'?'東部':'西部')+'：'+WN[w.code]);
-  const names=[...new Set(out)];
-  const lv=names.some(n=>/特別警報/.test(n))?'alert':names.some(n=>/警報/.test(n))?'alert':names.length?'watch':'normal';
-  if(names.some(n=>/特別警報/.test(n)))alerts.push('仙台市に特別警報');
-  set('t-warn',lv,names.length?names.join('、'):'警報・注意報は出ていません',`<p>${esc(hm(t))} 仙台管区気象台 <a href="${LINK_WARN}" target="_blank" rel="noopener">気象庁</a></p>`);
- }catch(e){fail('t-warn',LINK_WARN)}
+  const d=await get(P2P+'?codes=551&limit=40');const seen=new Set();
+  const u=d.filter(x=>x.earthquake?.hypocenter?.name).map(x=>({t:jst(x.earthquake.time),n:x.earthquake.hypocenter.name,m:x.earthquake.hypocenter.magnitude,dp:x.earthquake.hypocenter.depth,mx:x.earthquake.maxScale,mi:Math.max(-1,...(x.points||[]).filter(p=>p.pref==='宮城県').map(p=>p.scale))}))
+   .filter(x=>{const k=x.t.getTime()+x.n;if(seen.has(k))return false;seen.add(k);return true}).slice(0,8);
+  if(!u.length)throw 0;
+  const big=u.find(x=>Date.now()-x.t<3*3600e3&&(x.mi>=40||x.mx>=50));
+  const mid=u.find(x=>Date.now()-x.t<6*3600e3&&x.mi>=30);
+  if(big)alerts.push(`${tm(big.t)}の地震で宮城県 震度${sc(big.mi)}`);else if(mid)watches.push(`${tm(mid.t)}の地震で宮城県 震度${sc(mid.mi)}`);
+  card('c-eq',big?'alert':mid?'watch':'normal',`${u[0].n}　最大震度${sc(u[0].mx)}`,
+   `<div class="m">${esc(hm(u[0].t))}（${ago(u[0].t)}）</div><ol class="q" style="margin-top:14px">${u.map(x=>`<li><div class="sc ${cls(x.mx)}">${sc(x.mx)}</div><div><div class="qn">${esc(x.n)}</div><div class="qm">M${esc(x.m>0?x.m:'—')}　深さ${esc(x.dp>0?x.dp+'km':'ごく浅い')}${x.mi>=10?`　<span class="mi">宮城県 震度${sc(x.mi)}</span>`:''}</div></div><div class="qt">${esc(hm(x.t))}<br>${ago(x.t)}</div></li>`).join('')}</ol>`);
+ }catch(e){fail('c-eq',L.eq)}
 }
 
 let busy=false;
 async function run(){
- if(busy)return;busy=true;alerts.length=0;$('st').textContent='更新中…';
- await Promise.all([eew(),tsu(),warn(),eq()]);
- $('banner').className=alerts.length?'on':'';$('bannerText').textContent=alerts.join(' ／ ');
- $('st').textContent='最終更新 '+hm(new Date());busy=false;
+ if(busy)return;busy=true;alerts=[];watches=[];$('go').classList.add('spin');$('st').textContent='更新中';
+ await Promise.all([warn(),tsu(),eew(),eq()]);
+ const h=$('hero');
+ if(alerts.length){h.className='hero alert';$('headline').textContent=alerts[0];$('eyebrow').textContent='警戒が必要です';$('sub').textContent=alerts.slice(1).concat(watches).join('　／　')||'公式の発表を確かめて行動してください'}
+ else if(watches.length){h.className='hero watch';$('headline').textContent='大きな警報は出ていません';$('eyebrow').textContent='注意';$('sub').textContent=watches.join('　／　')}
+ else{h.className='hero';$('headline').textContent='いま、仙台に警報は出ていません';$('eyebrow').textContent='仙台・宮城';$('sub').textContent='地震・津波・気象警報を60秒ごとに自動で更新します'}
+ $('st').textContent=tm(new Date())+' 更新';$('go').classList.remove('spin');busy=false;
 }
 $('go').addEventListener('click',run);
 run();setInterval(run,60000);
